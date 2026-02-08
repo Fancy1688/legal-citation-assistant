@@ -1,0 +1,293 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  min-height: 100vh;
+  padding: 20px;
+}
+
+.App {
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.App-header {
+  background: white;
+  padding: 30px;
+  border-radius: 10px;
+  margin-bottom: 30px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  text-align: center;
+}
+
+.App-header h1 {
+  color: #667eea;
+  font-size: 2.5em;
+  margin-bottom: 10px;
+}
+
+.App-header p {
+  color: #666;
+  font-size: 1.1em;
+}
+
+.App-main {
+  display: flex;
+  gap: 20px;
+}
+
+.container {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  width: 100%;
+}
+
+.editor-section,
+.results-section {
+  background: white;
+  padding: 25px;
+  border-radius: 10px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.text-editor h2,
+.citation-highlighter h3,
+.suggestion-panel h3 {
+  color: #667eea;
+  margin-bottom: 20px;
+  font-size: 1.5em;
+}
+
+textarea {
+  width: 100%;
+  padding: 15px;
+  border: 2px solid #e0e0e0;
+  border-radius: 8px;
+  font-family: 'Courier New', monospace;
+  font-size: 0.95em;
+  resize: vertical;
+  margin-bottom: 15px;
+  transition: border-color 0.3s;
+}
+
+textarea:focus {
+  outline: none;
+  border-color: #667eea;
+}
+
+.controls {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 15px;
+}
+
+button,
+.btn-secondary {
+  padding: 12px 20px;
+  border: none;
+  border-radius: 8px;
+  font-size: 1em;
+  cursor: pointer;
+  transition: all 0.3s;
+  font-weight: 600;
+}
+
+.btn-primary,
+button {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  flex: 1;
+}
+
+.btn-primary:hover,
+button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 12px rgba(102, 126, 234, 0.4);
+}
+
+.btn-secondary {
+  background: #f0f0f0;
+  color: #333;
+  position: relative;
+}
+
+.btn-secondary:hover {
+  background: #e0e0e0;
+}
+
+.btn-secondary input {
+  display: none;
+}
+
+.info {
+  background: #f0f7ff;
+  padding: 12px;
+  border-radius: 8px;
+  color: #667eea;
+  font-size: 0.9em;
+}
+
+.loading {
+  text-align: center;
+  padding: 20px;
+  color: #667eea;
+  font-weight: bold;
+}
+
+.error {
+  background: #ffebee;
+  color: #c62828;
+  padding: 15px;
+  border-radius: 8px;
+  margin-bottom: 15px;
+}
+
+.no-citations {
+  text-align: center;
+  padding: 40px;
+  color: #999;
+  font-size: 1.1em;
+}
+
+.highlighted-text {
+  background: #fafafa;
+  padding: 20px;
+  border-radius: 8px;
+  line-height: 1.8;
+  word-wrap: break-word;
+  margin-bottom: 15px;
+}
+
+.highlight {
+  padding: 2px 6px;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.citation-valid {
+  background: #c8e6c9;
+  color: #1b5e20;
+  font-weight: 600;
+}
+
+.citation-valid:hover {
+  background: #a5d6a7;
+}
+
+.citation-invalid {
+  background: #ffcdd2;
+  color: #b71c1c;
+  font-weight: 600;
+  border: 1px dashed #f44336;
+}
+
+.citation-invalid:hover {
+  background: #ef9a9a;
+}
+
+.legend {
+  display: flex;
+  gap: 30px;
+  font-size: 0.9em;
+  padding: 10px;
+  background: #f5f5f5;
+  border-radius: 8px;
+}
+
+.legend span {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.summary {
+  background: #f9f9f9;
+  padding: 15px;
+  border-radius: 8px;
+  margin-bottom: 20px;
+  border-left: 4px solid #667eea;
+}
+
+.summary p {
+  margin: 8px 0;
+  color: #333;
+}
+
+.valid-count {
+  color: #2e7d32;
+  font-weight: bold;
+}
+
+.invalid-count {
+  color: #c62828;
+  font-weight: bold;
+}
+
+.suggestions {
+  margin-bottom: 20px;
+}
+
+.suggestions h4,
+.valid-citations h4 {
+  color: #667eea;
+  margin-bottom: 12px;
+  font-size: 1.1em;
+}
+
+.suggestion-item {
+  background: #fff3e0;
+  padding: 12px;
+  border-radius: 8px;
+  margin-bottom: 10px;
+  border-left: 4px solid #ff9800;
+}
+
+.suggestion-item p {
+  margin: 6px 0;
+  font-size: 0.95em;
+}
+
+.suggestion-item strong {
+  color: #666;
+}
+
+.valid-citations ul {
+  list-style: none;
+}
+
+.valid-citations li {
+  background: #e8f5e9;
+  padding: 10px;
+  margin-bottom: 8px;
+  border-radius: 8px;
+  border-left: 4px solid #4caf50;
+  color: #1b5e20;
+}
+
+@media (max-width: 1024px) {
+  .container {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .App-header h1 {
+    font-size: 1.8em;
+  }
+
+  .controls {
+    flex-direction: column;
+  }
+
+  .legend {
+    flex-direction: column;
+    gap: 10px;
+  }
+}
